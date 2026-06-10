@@ -1,0 +1,351 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b,
+    #334155
+  );
+  min-height: 100vh;
+}
+
+.container {
+  width: 90%;
+  max-width: 1300px;
+  margin: auto;
+  padding: 40px 0;
+}
+
+.container h1 {
+  text-align: center;
+  color: white;
+  margin-bottom: 30px;
+  font-size: 3rem;
+  letter-spacing: 1px;
+}
+
+/* SEARCH */
+
+.search {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 15px;
+  margin-bottom: 25px;
+  font-size: 16px;
+  outline: none;
+
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+
+  backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 8px 20px rgba(0,0,0,0.2);
+}
+
+.search::placeholder {
+  color: #cbd5e1;
+}
+
+/* FORM */
+
+form {
+  background: rgba(255,255,255,0.12);
+
+  backdrop-filter: blur(15px);
+
+  padding: 25px;
+
+  border-radius: 20px;
+
+  margin-bottom: 40px;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,0.25);
+}
+
+form input,
+form textarea {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 15px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: rgba(255,255,255,0.2);
+
+  color: white;
+
+  font-size: 15px;
+
+  outline: none;
+}
+
+form input::placeholder,
+form textarea::placeholder {
+  color: #e2e8f0;
+}
+
+form textarea {
+  resize: none;
+  height: 100px;
+}
+
+form button {
+  width: 100%;
+  padding: 14px;
+
+  border: none;
+
+  border-radius: 12px;
+
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #8b5cf6
+  );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+form button:hover {
+  transform: translateY(-2px);
+}
+
+/* BOOK GRID */
+
+.books-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(
+      auto-fill,
+      minmax(280px, 1fr)
+    );
+
+  gap: 25px;
+}
+
+/* BOOK CARD */
+
+.card {
+  position: relative;
+
+  min-height: 320px;
+
+  padding: 25px;
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #8b5cf6
+  );
+
+  color: white;
+
+  box-shadow:
+    0 15px 35px rgba(
+      99,
+      102,
+      241,
+      0.35
+    );
+
+  transition: all 0.4s ease;
+}
+
+/* Book spine */
+
+.card::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 0;
+
+  width: 12px;
+  height: 100%;
+
+  background: rgba(
+    255,
+    255,
+    255,
+    0.25
+  );
+}
+
+/* Decorative circle */
+
+.card::after {
+  content: "";
+
+  position: absolute;
+
+  width: 180px;
+  height: 180px;
+
+  border-radius: 50%;
+
+  background: rgba(
+    255,
+    255,
+    255,
+    0.08
+  );
+
+  top: -70px;
+  right: -70px;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+}
+
+.card h2 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.card h4 {
+  color: #e2e8f0;
+  margin-bottom: 15px;
+  font-weight: 400;
+  position: relative;
+  z-index: 2;
+}
+
+.card p {
+  line-height: 1.7;
+  font-size: 14px;
+  position: relative;
+  z-index: 2;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  /* Standard property for compatibility */
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* BUTTONS */
+
+.card button {
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 2;
+}
+
+.card button:hover {
+  transform: scale(1.05);
+}
+
+/* Edit Button */
+
+.card button:first-of-type {
+  background: #22c55e;
+  color: white;
+
+  position: absolute;
+  bottom: 20px;
+  left: 25px;
+}
+
+/* Delete Button */
+
+.card button:last-of-type {
+  background: #ef4444;
+  color: white;
+
+  position: absolute;
+  bottom: 20px;
+  right: 25px;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #6366f1;
+  border-radius: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .container h1 {
+    font-size: 2rem;
+  }
+
+  .card {
+    min-height: 280px;
+  }
+}
+
+
+
+/* .button-group {
+  position: absolute;
+  bottom: 20px;
+  left: 25px;
+  right: 25px;
+
+  display: flex;
+  gap: 10px;
+}
+
+.button-group button {
+  flex: 1;
+
+  border: none;
+  padding: 10px;
+
+  border-radius: 10px;
+
+  color: white;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.button-group button:first-child {
+  background: #22c55e;
+}
+
+.button-group button:last-child {
+  background: #ef4444;
+} */
